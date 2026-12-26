@@ -105,18 +105,23 @@ async function review(){
     el('message').hidden=true;
     return;
   }
-  if(['jc','jz'].includes(match[1])){
-    img.onload=zoomControls;
-    img.onerror=()=>{el('message').textContent='暫時無法載入首頁書影。';};
-    img.src=match.slice(1).join('/')+'.webp';
-  } else el('message').textContent='齒錄暫無公開書影。';
   try {
     const response=await fetch(new URL('data/qing-luli.json',index),{cache:'no-cache'});
     if(!response.ok) throw Error('Index unavailable');
     const rows=await response.json();
     const row=rows.find(r=>r.id===id&&r.book_id===match[1]);
-    if(row) describe(row,rows);
-    else el('status').textContent='人文索引尚未收錄此編號，請核對來源。';
+    if(!row){
+      el('status').textContent='此編號未列入公開索引。';
+      el('message').hidden=true;
+      return;
+    }
+    // Load a facsimile only for a witness in the current public index.
+    if(['jc','jz'].includes(row.book_id)){
+      img.onload=zoomControls;
+      img.onerror=()=>{el('message').textContent='暫時無法載入首頁書影。';};
+      img.src=match.slice(1).join('/')+'.webp';
+    } else el('message').textContent='此條未附公開書影。';
+    describe(row,rows);
   } catch {
     el('status').textContent='暫時無法讀取人文索引，請稍後重新整理。';
   }
