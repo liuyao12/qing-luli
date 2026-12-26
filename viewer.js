@@ -34,6 +34,7 @@ function citation(r) {
   const parts=(r.scan_part||'').split('-').map(p=>({right:'右頁',left:'左頁',upper:'上欄',lower:'下欄'})[p]||'');
   return '《'+r.book+'》第'+r.volume+'冊'+(r.locator_kind==='scan'?'影像':'頁')+
     r.printed_first+parts[0]+(parts[1]||r.printed_last!==r.printed_first?'–'+r.printed_last+(parts[1]||''):'')+
+    (r.scan_part==='column'?'右起第'+(r.id.split('-')[3]||1)+'人':'')+
     (r.supplement_pages?.length?'、'+r.supplement_pages.join('、'):'');
 }
 
