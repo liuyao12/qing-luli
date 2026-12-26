@@ -1,0 +1,44 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+:root { --ink:#163d37; --rule:#d5dbd2; --song:"Songti TC","Noto Serif CJK TC",serif }
+body { margin:0 auto; background:#faf9f4; color:var(--ink); font:1rem/1.65 system-ui,sans-serif; max-width:78rem; padding:0 3vw 2rem }
+a { color:#235f56; text-underline-offset:.24em }
+a:hover { color:#98482d }
+header,nav,#zoom,.examples a { display:flex; align-items:center }
+header { padding:1rem 0; justify-content:space-between; border-bottom:1px solid var(--rule); margin-bottom:1.4rem; flex-wrap:wrap; gap:.5rem }
+.title { font:700 1.45rem var(--song); letter-spacing:.08em; text-decoration:none }
+.title span { font-size:.98rem; color:#98482d; padding-left:.5rem; border-left:1px solid #b7866c }
+nav { gap:1rem; font-size:.9rem }
+#home { max-width:50rem; margin:8vh auto }
+.examples { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem }
+.examples a { background:white; gap:.6rem; padding:1rem; font:1.1rem/2 var(--song); border:1px solid var(--rule) }
+.examples img { width:28% }
+#review { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(19rem,1fr); gap:3vw }
+.sheet { background:#e4e8e2; align-self:start; padding:.5rem }
+#viewport { height:calc(100dvh - 12rem); min-height:20rem; overflow:auto; overscroll-behavior:contain }
+#page { display:block; margin:auto; cursor:zoom-in; max-width:none }
+#message { text-align:center; margin-top:20% }
+#zoom { justify-content:center; gap:.5rem; margin-top:.5rem }
+output { font-size:.85rem; width:3rem; text-align:right }
+button { cursor:pointer; font:inherit; padding:.32rem .85rem; color:inherit; background:#fff; border:1px solid #aabbb0; border-radius:.3rem }
+button:hover { border-color:var(--ink) }
+button:disabled { opacity:.5; cursor:default }
+h1 { font:700 clamp(1.7rem,3vw,2.15rem)/1.35 var(--song); margin:.65rem 0 }
+p { margin:.4rem 0 }
+#reading { font:1.2rem/1.8 var(--song) }
+#source,#note,form p { font-size:.91rem; color:#50625c }
+#index { font-size:.88rem; display:inline-block; margin-top:.45rem }
+form { border-top:1px solid var(--rule); padding-top:1.2rem; margin-top:1.25rem }
+label { display:block; font-weight:600 }
+textarea { width:100%; padding:.65rem; border-radius:.25rem; border:1px solid #96ab9e; resize:vertical; margin-top:.55rem; font:inherit; color:inherit }
+button[type=submit] { background:var(--ink); color:white; margin-top:.6rem; padding:.58rem 1rem }
+button[type=submit]:hover { background:#235f56 }
+@media(max-width:46rem) {
+  .examples,#review { grid-template-columns:minmax(0,1fr) }
+  header { padding:.7rem 0; margin-bottom:.75rem }
+  .title { font-size:1.18rem }
+  .title span,nav { font-size:.83rem }
+  nav { gap:.65rem }
+  #viewport { height:53dvh; min-height:13rem }
+  aside { padding:0 .45rem }
+}

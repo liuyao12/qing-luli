@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>清代履歷 · 首頁書影與勘誤</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./viewer.js" type="module"></script>
+</head>
+<body>
+<header>
+  <a class="title" href="./">清代履歷 <span>書影與勘誤</span></a>
+  <nav><a href="/ren-wen/luli.html">人文索引</a><a href="https://github.com/liuyao12/qing-luli/issues">勘誤紀錄</a></nav>
+</header>
+<main>
+  <section id="home" hidden>
+    <h1>對照履歷首頁</h1>
+    <p>從<a href="/ren-wen/luli.html">人文履歷索引</a>選取一篇，點選右欄書影，即可核讀姓名、籍貫與生辰，提出勘誤。</p>
+    <div class="examples">
+      <a href="?id=jz-001-001"><img src="jz/001/001-s.webp" alt=""><span>《清代科舉人物家傳資料彙編》<br>〔武陵〕周燮鼎</span></a>
+      <a href="?id=jc-003-035"><img src="jc/003/035-s.webp" alt=""><span>《清代硃卷集成》<br>〔全州〕謝濟世</span></a>
+    </div>
+  </section>
+  <section id="review" hidden>
+    <div class="sheet">
+      <div id="viewport" tabindex="0" aria-label="首頁書影">
+        <img id="page" alt="履歷首頁" hidden>
+        <p id="message" role="status">正在載入書影…</p>
+      </div>
+      <div id="zoom" hidden>
+        <button id="minus" aria-label="縮小">−</button>
+        <button id="fit">全頁</button>
+        <button id="plus" aria-label="放大">＋</button>
+        <output id="scale"></output>
+      </div>
+    </div>
+    <aside>
+      <p id="status" role="status">正在讀取人文索引…</p>
+      <div id="info" hidden>
+        <p id="source"></p>
+        <h1 id="name"></h1>
+        <p id="reading"></p>
+        <p id="note"></p>
+        <a id="index"></a>
+        <form>
+          <label for="proposal">建議更正及依據</label>
+          <textarea id="proposal" rows="5" maxlength="500" placeholder="請指出原字、建議讀法及在書影中的位置。若有旁證，也請註明出處。" required></textarea>
+          <p>下一步會開啟 GitHub 草稿。請登入後確認送出。勘誤將公開，請勿填寫個人聯絡資訊。</p>
+          <button type="submit">前往 GitHub 確認送出 ↗</button>
+        </form>
+      </div>
+    </aside>
+  </section>
+</main>
+<noscript>請啟用 JavaScript 以檢視履歷書影。</noscript>
+</body>
+</html>
