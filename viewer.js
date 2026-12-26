@@ -31,8 +31,9 @@ function zoomControls() {
 }
 
 function citation(r) {
+  const parts=(r.scan_part||'').split('-').map(p=>({right:'右頁',left:'左頁',upper:'上欄',lower:'下欄'})[p]||'');
   return '《'+r.book+'》第'+r.volume+'冊'+(r.locator_kind==='scan'?'影像':'頁')+
-    r.printed_first+(r.printed_last!==r.printed_first?'–'+r.printed_last:'')+
+    r.printed_first+parts[0]+(parts[1]||r.printed_last!==r.printed_first?'–'+r.printed_last+(parts[1]||''):'')+
     (r.supplement_pages?.length?'、'+r.supplement_pages.join('、'):'');
 }
 
@@ -97,7 +98,7 @@ function describe(r,rows) {
 async function review(){
   if(!id){el('home').hidden=false;return;}
   el('review').hidden=false;
-  const match=/^(jc|jz|dg1822|sx1862)-(\d{3})-(\d{3})(?:-\d+)?$/.exec(id);
+  const match=/^(jc|jz|[a-z]{2,5}\d{4})-(\d{3})-(\d{3})(?:-\d+)?$/.exec(id);
   if(!match){
     el('status').textContent='履歷編號格式不符，請由人文索引重新選取。';
     el('message').hidden=true;
