@@ -97,13 +97,13 @@ function describe(r,rows) {
 async function review(){
   if(!id){el('home').hidden=false;return;}
   el('review').hidden=false;
-  const match=/^(jc|jz|dg1822)-(\d{3})-(\d{3})(?:-\d+)?$/.exec(id);
+  const match=/^(jc|jz|dg1822|sx1862)-(\d{3})-(\d{3})(?:-\d+)?$/.exec(id);
   if(!match){
     el('status').textContent='履歷編號格式不符，請由人文索引重新選取。';
     el('message').hidden=true;
     return;
   }
-  if(match[1]!=='dg1822'){
+  if(['jc','jz'].includes(match[1])){
     img.onload=zoomControls;
     img.onerror=()=>{el('message').textContent='暫時無法載入首頁書影。';};
     img.src=match.slice(1).join('/')+'.webp';
