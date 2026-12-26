@@ -62,12 +62,13 @@ function describe(r,rows) {
   const related=rows.filter(other=>other.id!==r.id&&other.person_id===r.person_id);
   if(related.length){
     const details=document.createElement('details'),label=document.createElement('summary');
-    label.textContent='同一人物編號下的其他履歷（'+related.length+'）';
+    label.textContent='同一人的其他出處（'+related.length+'）';
     details.append(label);
     for(const other of related){
       const link=document.createElement('a');
       link.href='?id='+encodeURIComponent(other.id);
-      link.textContent=other.name+' '+citation(other)+' ↗';
+      const same=(other.same_as||other.id)===(r.same_as||r.id);
+      link.textContent=(same?'同版 · ':'')+other.name+' '+citation(other)+' ↗';
       link.target='_blank';
       link.rel='noopener noreferrer';
       details.append(link);
