@@ -28,6 +28,9 @@ p { margin:.4rem 0 }
 #reading { font:1.2rem/1.8 var(--song) }
 #source,#note,form p { font-size:.91rem; color:#50625c }
 #index { font-size:.88rem; display:inline-block; margin-top:.45rem }
+details { margin-top:.5rem; font-size:.9rem }
+summary { cursor:pointer }
+details a { display:block; margin:.4rem 0 }
 form { border-top:1px solid var(--rule); padding-top:1.2rem; margin-top:1.25rem }
 label { display:block; font-weight:600 }
 textarea { width:100%; padding:.65rem; border-radius:.25rem; border:1px solid #96ab9e; resize:vertical; margin-top:.55rem; font:inherit; color:inherit }

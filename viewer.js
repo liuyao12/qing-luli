@@ -30,14 +30,18 @@ function zoomControls() {
   window.addEventListener('resize',()=>resize(scale));
 }
 
-function describe(r) {
+function citation(r) {
+  return '《'+r.book+'》第'+r.volume+'冊'+(r.locator_kind==='scan'?'影像':'頁')+
+    r.printed_first+(r.printed_last!==r.printed_first?'–'+r.printed_last:'')+
+    (r.supplement_pages?.length?'、'+r.supplement_pages.join('、'):'');
+}
+
+function describe(r,rows) {
   const place=[r.banner,r.sheng==='直隸'&&/^順天府?$/.test(r.fu)?'':r.sheng,
     r.fu,r.zhou,r.ting,r.xian,r.ji].join('');
   const reading=[...r.names.map(n=>n.kind+n.form),r.rank_text,place||'籍貫待核',
     r.birth_text||r.age_text,r.birth_year?'（'+r.birth_year+'）':''].filter(Boolean).join('，').replace('，（','（');
-  const source='《'+r.book+'》第'+r.volume+'冊'+(r.locator_kind==='scan'?'影像':'頁')+
-    r.printed_first+(r.printed_last!==r.printed_first?'–'+r.printed_last:'')+
-    (r.supplement_pages?.length?'、'+r.supplement_pages.join('、'):'');
+  const source=citation(r);
   index.searchParams.set('q',id);
   index.hash=id;
   document.title=r.name+' · 清代履歷書影與勘誤';
@@ -45,9 +49,29 @@ function describe(r) {
   el('source').textContent=source;
   el('name').textContent=r.name;
   el('reading').textContent=reading;
-  el('note').textContent=r.group_basis||'';
+  const notes=[];
+  if(r.book_id==='jz'&&Number(id.split('-')[2])<r.printed_first)
+    notes.push('卷首缺頁，書影自現存第'+r.printed_first+'頁起。');
+  if(r.group_basis) notes.push(r.group_basis);
+  if(r.pending_review&&!notes.some(s=>s.includes('待核'))) notes.push('此條待核。');
+  el('note').textContent=notes.join('');
   el('index').textContent='人文索引 · '+id;
   el('index').href=index.href;
+  const related=rows.filter(other=>other.id!==r.id&&other.person_id===r.person_id);
+  if(related.length){
+    const details=document.createElement('details'),label=document.createElement('summary');
+    label.textContent='同一人物編號下的其他履歷（'+related.length+'）';
+    details.append(label);
+    for(const other of related){
+      const link=document.createElement('a');
+      link.href='?id='+encodeURIComponent(other.id);
+      link.textContent=other.name+' '+citation(other)+' ↗';
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      details.append(link);
+    }
+    el('index').after(details);
+  }
   el('status').hidden=true;
   el('info').hidden=false;
   const box=el('proposal');
@@ -87,8 +111,9 @@ async function review(){
   try {
     const response=await fetch(new URL('data/qing-luli.json',index),{cache:'no-cache'});
     if(!response.ok) throw Error('Index unavailable');
-    const row=(await response.json()).find(r=>r.id===id&&r.book_id===match[1]);
-    if(row) describe(row);
+    const rows=await response.json();
+    const row=rows.find(r=>r.id===id&&r.book_id===match[1]);
+    if(row) describe(row,rows);
     else el('status').textContent='人文索引尚未收錄此編號，請核對來源。';
   } catch {
     el('status').textContent='暫時無法讀取人文索引，請稍後重新整理。';
