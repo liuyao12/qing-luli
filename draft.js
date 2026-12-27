@@ -1,6 +1,6 @@
 // One key per line keeps additions from simultaneous scan tabs independent.
 const prefix='qing-luli:correction:v1:';
-const recipient='';
+const recipient='liuyao@gmail.com';
 const el=id=>document.getElementById(id);
 
 export function report(items) {
@@ -94,9 +94,7 @@ export function startDraft() {
     el('body').value=out.body;
     el('github').href=out.github;
     el('email').href=out.email;
-    el('recipient').textContent=recipient
-      ? '無需 GitHub 帳號，可直接寄至 '+recipient+'。'
-      : '郵件草稿會填入主旨與勘誤，收件地址請自行填寫。';
+    el('recipient').textContent='無需 GitHub 帳號，可直接寄至 '+recipient+'。';
     const paste=[out.pasteIssue?'GitHub':'',out.pasteMail?'電子郵件':''].filter(Boolean);
     el('length-note').hidden=!paste.length;
     el('length-note').textContent='清單較長，使用'+paste.join('或')+'時請先複製全文，開啟草稿後貼上。';
