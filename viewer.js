@@ -33,9 +33,10 @@ function zoomControls() {
   window.addEventListener('resize',()=>resize(scale));
 }
 
+let bookLabel=r=>'《'+r.book+'》';
 function citation(r) {
   const parts=(r.scan_part||'').split('-').map(p=>({right:'右頁',left:'左頁',upper:'上欄',lower:'下欄'})[p]||'');
-  return '《'+r.book+'》第'+r.volume+'冊'+(r.locator_kind==='scan'?'影像':'頁')+
+  return bookLabel(r)+'第'+r.volume+'冊'+(r.locator_kind==='scan'?'影像':'頁')+
     r.printed_first+parts[0]+(parts[1]||r.printed_last!==r.printed_first?'–'+r.printed_last+(parts[1]||''):'')+
     (r.scan_part==='column'?'右起第'+(r.scan_column||r.id.split('-')[3]||1)+'人':'')+
     (r.supplement_pages?.length?'、'+r.supplement_pages.join('、'):'');
@@ -86,14 +87,20 @@ function describe(r,rows) {
 async function review(){
   if(!id){el('home').hidden=false;return;}
   el('review').hidden=false;
-  const match=/^(jc|jz|[a-z]{2,5}\d{4})-(\d{3})-(\d{3})(?:-\d+)?$/.exec(id);
+  const match=/^(jc|jz|tgjn|[a-z]{2,5}\d{4})-(\d{3})-(\d{3})(?:-\d+)?$/.exec(id);
   if(!match){
     el('status').textContent='履歷編號格式不符，請由人文索引重新選取。';
     el('message').hidden=true;
     return;
   }
   try {
-    const response=await fetch(new URL('data/qing-luli.json',index),{cache:'no-cache'});
+    // Reuse the catalogue's cohort dates for the main and related references.
+    // A cached older catalogue can still display undated citations.
+    const [response,formats]=await Promise.all([
+      fetch(new URL('data/qing-luli.json',index),{cache:'no-cache'}),
+      import(new URL('assets/luli.js',index)).catch(()=>null)
+    ]);
+    if(formats?.bookLabel)bookLabel=formats.bookLabel;
     if(!response.ok) throw Error('Index unavailable');
     const rows=await response.json();
     const row=rows.find(r=>r.id===id&&r.book_id===match[1]);
