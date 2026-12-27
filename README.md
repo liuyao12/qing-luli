@@ -1,4 +1,4 @@
-# 清代履歷 · 首頁書影與勘誤
+# 清代硃卷及齿录履历 · 首頁書影與勘誤
 
 [核讀書影](https://liuyao12.github.io/qing-luli/)時，文字直接讀自人文的公開索引。本專案只存兩書首頁及縮圖，另收[公開勘誤](https://github.com/liuyao12/qing-luli/issues)。
 

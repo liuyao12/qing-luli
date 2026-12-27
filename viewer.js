@@ -49,7 +49,7 @@ function describe(r,rows) {
   const source=citation(r);
   index.searchParams.set('q',id);
   index.hash=id;
-  document.title=r.name+' · 清代履歷書影與勘誤';
+  document.title=r.name+' · 清代硃卷及齿录履历 · 書影與勘誤';
   img.alt=r.name+'履歷首頁';
   el('source').textContent=source;
   el('name').textContent=r.name;
