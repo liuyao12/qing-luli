@@ -1,7 +1,10 @@
+import {startDraft} from './draft.js';
 const el=id=>document.getElementById(id);
 const index=new URL('/ren-wen/luli.html',location.origin);
 const id=new URLSearchParams(location.search).get('id');
 const img=el('page'),viewport=el('viewport');
+if(!id) el('home-draft').append(el('corrections'));
+const offerReference=startDraft();
 
 function zoomControls() {
   let scale=1;
@@ -34,7 +37,7 @@ function citation(r) {
   const parts=(r.scan_part||'').split('-').map(p=>({right:'右頁',left:'左頁',upper:'上欄',lower:'下欄'})[p]||'');
   return '《'+r.book+'》第'+r.volume+'冊'+(r.locator_kind==='scan'?'影像':'頁')+
     r.printed_first+parts[0]+(parts[1]||r.printed_last!==r.printed_first?'–'+r.printed_last+(parts[1]||''):'')+
-    (r.scan_part==='column'?'右起第'+(r.id.split('-')[3]||1)+'人':'')+
+    (r.scan_part==='column'?'右起第'+(r.scan_column||r.id.split('-')[3]||1)+'人':'')+
     (r.supplement_pages?.length?'、'+r.supplement_pages.join('、'):'');
 }
 
@@ -77,24 +80,7 @@ function describe(r,rows) {
   }
   el('status').hidden=true;
   el('info').hidden=false;
-  const box=el('proposal');
-  box.oninput=()=>box.setCustomValidity('');
-  document.querySelector('form').onsubmit=event=>{
-    event.preventDefault();
-    if(!box.value.trim()){
-      box.setCustomValidity('請先填寫更正內容。');
-      box.reportValidity();
-      return;
-    }
-    const issue=new URL('https://github.com/liuyao12/qing-luli/issues/new');
-    issue.searchParams.set('title','〔履歷勘誤〕'+r.name+' · '+id);
-    issue.searchParams.set('body',[
-      source,'履歷編號 '+id+'　人物編號 '+r.person_id,
-      '[人文索引]('+index.href+')'+(img.src?' · [首頁書影]('+img.src+')':''),
-      '','現錄　'+r.name+'，'+reading,'','建議更正及依據','',box.value.trim()
-    ].join('\n'));
-    window.open(issue.href,'_blank','noopener,noreferrer');
-  };
+  offerReference({name:r.name,id:r.id,person:r.person_id,source});
 }
 
 async function review(){

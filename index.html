@@ -11,12 +11,14 @@
 <body>
 <header>
   <a class="title" href="./">清代履歷 <span>書影與勘誤</span></a>
-  <nav><a href="/ren-wen/luli.html">人文索引</a><a href="https://github.com/liuyao12/qing-luli/issues">勘誤紀錄</a></nav>
+  <nav><a href="/ren-wen/luli.html">人文索引</a><a href="#corrections">勘誤清單 <span id="badge"></span></a><a href="https://github.com/liuyao12/qing-luli/issues">勘誤紀錄</a></nav>
 </header>
 <main>
   <section id="home" hidden>
-    <h1>對照履歷首頁</h1>
-    <p>從<a href="/ren-wen/luli.html">人文履歷索引</a>選取一篇，點選右欄書影，即可核讀姓名、籍貫與生辰，提出勘誤。</p>
+    <h1>清代履歷勘誤</h1>
+    <p>可直接寫下幾條勘誤，也可從<a href="/ren-wen/luli.html" target="_blank" rel="noopener">人文履歷索引</a>開啟不同書影，陸續加入同一份清單。</p>
+    <div id="home-draft"></div>
+    <h2>對照履歷首頁</h2>
     <div class="examples">
       <a href="?id=jz-001-001"><img src="jz/001/001-s.webp" alt=""><span>《清代科舉人物家傳資料彙編》<br>〔武陵〕周燮鼎</span></a>
       <a href="?id=jc-003-035"><img src="jc/003/035-s.webp" alt=""><span>《清代硃卷集成》<br>〔全州〕謝濟世</span></a>
@@ -43,13 +45,35 @@
         <p id="reading"></p>
         <p id="note"></p>
         <a id="index"></a>
-        <form>
-          <label for="proposal">建議更正及依據</label>
-          <textarea id="proposal" rows="5" maxlength="500" placeholder="請指出原字、建議讀法及在書影中的位置。若有旁證，也請註明出處。" required></textarea>
-          <p>下一步會開啟 GitHub 草稿。請登入後確認送出。勘誤將公開，請勿填寫個人聯絡資訊。</p>
-          <button type="submit">前往 GitHub 確認送出 ↗</button>
-        </form>
       </div>
+      <section id="corrections" aria-labelledby="draft-heading">
+        <h2 id="draft-heading">勘誤清單 <span id="total"></span></h2>
+        <form id="add">
+          <label for="proposal">每行一條，簡述即可</label>
+          <textarea id="proposal" rows="3" placeholder="例如「某某的書影上寫的是……」" required></textarea>
+          <label id="reference" hidden><input type="checkbox" id="attach" checked> 附上<span id="witness"></span>的出處</label>
+          <button type="submit">加入清單</button>
+        </form>
+        <p class="hint" id="storage-note">加入後只存於本機瀏覽器，可跨頁累積，最後一次送出。</p>
+        <p id="feedback" role="status"></p>
+        <ol id="entries"></ol>
+        <div id="send" hidden>
+          <p class="hint">請在 GitHub 或郵件程式確認送出。GitHub 內容將公開，請勿填寫私人聯絡資料。</p>
+          <div class="actions">
+            <a id="github" target="_blank" rel="noopener noreferrer">前往 GitHub ↗</a>
+            <a id="email">開啟郵件草稿 ↗</a>
+          </div>
+          <p id="recipient" class="hint"></p>
+          <p id="length-note" hidden></p>
+          <details id="preview">
+            <summary>預覽與複製全文</summary>
+            <textarea id="body" rows="6" aria-label="勘誤全文" readonly></textarea>
+            <button type="button" id="copy">複製全文</button>
+            <span role="status" id="copy-status"></span>
+          </details>
+          <button type="button" id="clear">送出後清空清單</button>
+        </div>
+      </section>
     </aside>
   </section>
 </main>

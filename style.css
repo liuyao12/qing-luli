@@ -9,8 +9,8 @@ header { padding:1rem 0; justify-content:space-between; border-bottom:1px solid 
 .title { font:400 1.45rem var(--song); letter-spacing:.08em; text-decoration:none }
 .title span { font-size:.98rem; color:#98482d; padding-left:.5rem; border-left:1px solid #b7866c }
 nav { gap:1rem; font-size:.9rem }
-#home { max-width:50rem; margin:8vh auto }
-.examples { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem }
+#home { max-width:46rem; margin:2rem auto }
+.examples { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:.85rem }
 .examples a { background:white; gap:.6rem; padding:1rem; font:1.1rem/2 var(--song); border:1px solid var(--rule) }
 .examples img { width:28% }
 #review { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(19rem,1fr); gap:3vw }
@@ -31,7 +31,25 @@ p { margin:.4rem 0 }
 details { margin-top:.5rem; font-size:.9rem }
 summary { cursor:pointer }
 details a { display:block; margin:.4rem 0 }
-form { border-top:1px solid var(--rule); padding-top:1.2rem; margin-top:1.25rem }
+h2 { margin:0 0 .6rem; font:400 1.35rem/1.4 var(--song) }
+#corrections { border-top:1px solid var(--rule); padding-top:1.1rem; margin-top:1.2rem; overflow-wrap:anywhere; scroll-margin-top:1rem }
+#home #corrections { background:white; border:1px solid var(--rule); border-radius:.35rem; padding:clamp(1rem,3vw,1.6rem); margin-bottom:2rem }
+.hint,#entries a,#reference { font-size:.88rem; color:#50625c }
+#reference { margin:.2rem 0 }
+#reference input { accent-color:var(--ink) }
+#feedback,#length-note,#copy-status,#total { font:400 .91rem/1.6 system-ui,sans-serif; color:#90421f }
+#entries { margin:.75rem 0; padding-left:1.65rem }
+#entries li { border-top:1px solid var(--rule); padding:.55rem 0 }
+#entries li a { display:block; width:fit-content }
+#entries button,#feedback button,#clear { padding:.2rem .4rem; border:0; color:#8d4527; background:transparent; font-size:.85rem }
+#entries button:hover,#feedback button:hover,#clear:hover { text-decoration:underline }
+#send { border-top:1px solid var(--rule); padding-top:.35rem }
+.actions { display:flex; flex-wrap:wrap; gap:.6rem; margin:.8rem 0 }
+.actions a { font-size:.95rem; padding:.4rem .8rem; text-decoration:none; background:white; border-radius:.3rem; border:1px solid var(--ink) }
+.actions a:hover { background:#e4e8e2; color:var(--ink) }
+#preview { margin:1rem 0 .5rem }
+#body { background:#faf9f4 }
+#clear { padding-left:0 }
 label { display:block; font-weight:400 }
 textarea { width:100%; padding:.65rem; border-radius:.25rem; border:1px solid #96ab9e; resize:vertical; margin-top:.55rem; font:inherit; color:inherit }
 button[type=submit] { background:var(--ink); color:white; margin-top:.6rem; padding:.58rem 1rem }
@@ -44,4 +62,7 @@ button[type=submit]:hover { background:#235f56 }
   nav { gap:.65rem }
   #viewport { height:53dvh; min-height:13rem }
   aside { padding:0 .45rem }
+}
+@media(min-width:46.01rem) {
+  .sheet { position:sticky; top:1rem }
 }
