@@ -87,7 +87,7 @@ function describe(r,rows) {
 async function review(){
   if(!id){el('home').hidden=false;return;}
   el('review').hidden=false;
-  const match=/^(jc|jz|tgjn|[a-z]{2,5}\d{4})-(\d{3})-(\d{3})(?:-\d+)?$/.exec(id);
+  const match=/^([a-z][a-z0-9]*)-(\d{3})-(\d{3})(-\d+)?$/.exec(id);
   if(!match){
     el('status').textContent='履歷編號格式不符，請由人文索引重新選取。';
     el('message').hidden=true;
@@ -110,10 +110,11 @@ async function review(){
       return;
     }
     // Load a facsimile only for a witness in the current public index.
-    if(['jc','jz'].includes(row.book_id)){
+    if(['jc','jz'].includes(row.book_id)||row.locator_kind==='scan'){
       img.onload=zoomControls;
       img.onerror=()=>{el('message').textContent='暫時無法載入首頁書影。';};
-      img.src=match.slice(1).join('/')+'.webp';
+      const part=row.locator_kind==='scan'?(match[4]||''):'';
+      img.src=match.slice(1,4).join('/')+part+'.webp';
     } else el('message').textContent='此條未附公開書影。';
     describe(row,rows);
   } catch {
