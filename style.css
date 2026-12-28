@@ -12,7 +12,7 @@ nav { gap:1rem; font-size:.9rem }
 #home { max-width:46rem; margin:2rem auto }
 .examples { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:.85rem }
 .examples a { background:white; gap:.6rem; padding:1rem; font:1.1rem/2 var(--song); border:1px solid var(--rule) }
-.examples img { width:28% }
+.examples img { width:28%; height:9rem; object-fit:contain }
 #review { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(19rem,1fr); gap:3vw }
 .sheet { background:#e4e8e2; align-self:start; padding:.5rem }
 #viewport { height:calc(100dvh - 12rem); min-height:20rem; overflow:auto; overscroll-behavior:contain }

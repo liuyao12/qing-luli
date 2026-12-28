@@ -51,7 +51,8 @@ function describe(r,rows) {
   index.searchParams.set('q',id);
   index.hash=id;
   document.title=r.name+' · 清代硃卷及齒錄履歷 · 書影與勘誤';
-  img.alt=r.name+'履歷首頁';
+  img.alt=r.name+(r.locator_kind==='scan'?'本人欄':'履歷首頁');
+  viewport.setAttribute('aria-label',img.alt);
   el('source').textContent=source;
   el('name').textContent=r.name;
   el('reading').textContent=reading;
@@ -87,7 +88,7 @@ function describe(r,rows) {
 async function review(){
   if(!id){el('home').hidden=false;return;}
   el('review').hidden=false;
-  const match=/^(jc|jz|tgjn|[a-z]{2,5}\d{4})-(\d{3})-(\d{3})(?:-\d+)?$/.exec(id);
+  const match=/^([a-z][a-z0-9]*)-(\d{3})-(\d{3})(-\d+)?$/.exec(id);
   if(!match){
     el('status').textContent='履歷編號格式不符，請由人文索引重新選取。';
     el('message').hidden=true;
@@ -110,10 +111,12 @@ async function review(){
       return;
     }
     // Load a facsimile only for a witness in the current public index.
-    if(['jc','jz'].includes(row.book_id)){
+    if(['jc','jz'].includes(row.book_id)||row.locator_kind==='scan'){
       img.onload=zoomControls;
-      img.onerror=()=>{el('message').textContent='暫時無法載入首頁書影。';};
-      img.src=match.slice(1).join('/')+'.webp';
+      img.onerror=()=>{el('message').textContent='暫時無法載入書影。';};
+      const register=row.locator_kind==='scan';
+      const part=register?(match[4]||''):'';
+      img.src=(register?'owner/':'')+match.slice(1,4).join('/')+part+'.webp';
     } else el('message').textContent='此條未附公開書影。';
     describe(row,rows);
   } catch {
