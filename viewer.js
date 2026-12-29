@@ -34,7 +34,9 @@ function zoomControls() {
 }
 
 let bookLabel=r=>'《'+r.book+'》';
+const downloadedRegisters=new Set('dg1835c xf1859c tz1865h tz1868h tz1871h gx1876h gx1877u gx1883h gx1886u gx1895h dg1835h dg1844h gx1889h gx1890h bq1881 gx1880n'.split(' '));
 function citation(r) {
+  if(r.volume==null||downloadedRegisters.has(r.book_id))return bookLabel(r);
   const parts=(r.scan_part||'').split('-').map(p=>({right:'右頁',left:'左頁',upper:'上欄',lower:'下欄'})[p]||'');
   return bookLabel(r)+'第'+r.volume+'冊'+(r.locator_kind==='scan'?'影像':'頁')+
     r.printed_first+parts[0]+(parts[1]||r.printed_last!==r.printed_first?'–'+r.printed_last+(parts[1]||''):'')+
@@ -116,7 +118,8 @@ async function review(){
       img.onerror=()=>{el('message').textContent='暫時無法載入書影。';};
       const register=row.locator_kind==='scan';
       const part=register?(match[4]||''):'';
-      img.src=(register?'owner/':'')+match.slice(1,4).join('/')+part+'.webp';
+      const base=register&&downloadedRegisters.has(row.book_id)?'https://raw.githubusercontent.com/liuyao12/qing-luli/register-proofs/':'';
+      img.src=base+(register?'owner/':'')+match.slice(1,4).join('/')+part+'.webp';
     } else el('message').textContent='此條未附公開書影。';
     describe(row,rows);
   } catch {
